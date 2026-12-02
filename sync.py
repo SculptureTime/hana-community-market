@@ -1,12 +1,15 @@
-"""Build a curated Hana v2 catalog without executing extensions."""
+"""Discover and validate community Hana v2 packages without executing extensions."""
 import datetime as dt
 import hashlib
+import io
+import stat
+import zipfile
 import json
 import os
 import re
 import sys
 from pathlib import Path
-from urllib.parse import urlsplit, quote
+from urllib.parse import urlsplit, quote, unquote
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parent
@@ -40,9 +43,15 @@ def get_json(url, limit=8 * 1024 * 1024, api=False):
 
 
 def asset_url(repo, tag, asset):
-    expected = f'https://github.com/{repo}/releases/download/{quote(tag, safe="._-+")}/{quote(asset["name"], safe="._-+")}'
     url = asset['browser_download_url']
-    if url != expected:
+    parsed = urlsplit(url)
+    parts = [unquote(p) for p in parsed.path.split('/')]
+    expected = ['', *repo.split('/'), 'releases', 'download', tag, asset['name']]
+    if (parsed.scheme != 'https' or parsed.netloc != 'github.com'
+            or parsed.query or parsed.fragment or len(parts) != len(expected)
+            or [p.casefold() for p in parts[1:3]] != [p.casefold() for p in expected[1:3]]
+            or parts[3:] != expected[3:]
+            or any('/' in p or '\\' in p or p in {'.', '..'} for p in parts[1:])):
         raise ValueError('Release asset URL mismatch')
     return url
 
@@ -63,16 +72,23 @@ def parse_entry(entry, repo, tag, assets, entry_name):
         raise ValueError('Invalid SHA-256')
     if type(size) is not int or not 0 < size <= MAX_ZIP or archive.get('format', 'zip') != 'zip':
         raise ValueError('Invalid ZIP size/format')
-    if kind in {'skill', 'recipe'}:
-        candidates = [a for a in assets if a['name'].startswith(prefix + '-') and a['name'].endswith('.zip') and a['size'] == size]
+    # Release filenames are not authoritative; match size and GitHub digest.
+    # Legacy releases without a digest must still have one unambiguous ZIP
+    # and pass a downloaded SHA-256 check below.
+    candidates = [a for a in assets if a['name'].lower().endswith('.zip') and a['size'] == size]
+    exact = [a for a in candidates if a.get('digest') == 'sha256:' + sha]
+    if exact:
+        candidates = exact
     else:
-        candidates = [a for a in assets if a['name'] in {f'{prefix}-{version}.zip', f'{ident}-{version}.zip'} and a['size'] == size]
+        candidates = [a for a in candidates if not a.get('digest')]
     if len(candidates) != 1:
-        raise ValueError('Matching ZIP not unique')
+        raise ValueError('Matching ZIP absent or ambiguous (size/SHA-256)')
     url = asset_url(repo, tag, candidates[0])
     fields = ('kind', 'id', 'name', 'publisher', 'description', 'version', 'permissions', 'compatibility')
     result = {k: entry[k] for k in fields if k in entry}
-    if 'permissions' in result and not isinstance(result['permissions'], list):
+    if 'permissions' in result and (not isinstance(result['permissions'], list)
+            or any(not isinstance(p, dict) or not isinstance(p.get('capability'), str)
+                   or not p['capability'].strip() for p in result['permissions'])):
         raise ValueError('Invalid permissions')
     if 'compatibility' in result and not isinstance(result['compatibility'], dict):
         raise ValueError('Invalid compatibility')
@@ -83,6 +99,28 @@ def parse_entry(entry, repo, tag, assets, entry_name):
         result['readme'] = entry['readme']
     result.update(archive={'url': url, 'sha256': sha, 'size': size, 'format': 'zip'}, repository='https://github.com/' + repo)
     return result
+
+
+def check_zip(data):
+    # Never extract or execute an untrusted package.
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        members = z.infolist()
+        if not members or len(members) > 50000 or sum(m.file_size for m in members) > 1024**3:
+            raise ValueError('ZIP entry count or expanded size exceeds limit')
+        names = set()
+        for m in members:
+            name = m.filename
+            parts = name.rstrip('/').split('/')
+            if (not name or name.startswith('/') or '\\' in name
+                    or any(p in {'', '.', '..'} or ':' in p for p in parts)
+                    or stat.S_ISLNK(m.external_attr >> 16) or m.flag_bits & 1):
+                raise ValueError('Unsafe ZIP path, symlink or encrypted member')
+            normalized = name.rstrip('/').casefold()
+            if normalized in names:
+                raise ValueError('Duplicate ZIP path')
+            names.add(normalized)
+        if not any(not m.is_dir() for m in members):
+            raise ValueError('ZIP has no files')
 
 
 def key(item):
@@ -130,6 +168,7 @@ def sync_repo(repo, previous, official):
                 data = fetch(item['archive']['url'], item['archive']['size'])
                 if len(data) != item['archive']['size'] or hashlib.sha256(data).hexdigest() != item['archive']['sha256']:
                     raise ValueError('ZIP SHA-256 or size mismatch')
+                check_zip(data)
             found[k] = item
         except Exception as exc:
             errors.append({'asset': asset['name'], 'error': str(exc)})
@@ -144,10 +183,41 @@ def write_json(path, value):
     temp.replace(path)
 
 
+def discover_repos(previous_report):
+    # Keep previously seen repositories if GitHub search is temporarily unavailable.
+    candidates = {}
+    def add(repo):
+        if isinstance(repo, str) and REPO_RE.fullmatch(repo):
+            candidates.setdefault(repo.casefold(), repo)
+    for repo in previous_report.get('discovered_unapproved', []):
+        add(repo)
+    for row in previous_report.get('repositories', []):
+        add(row.get('repository'))
+    for topic in ('hana-app', 'oh-apps', 'oh-plugin'):
+        try:
+            for page in range(1, 11):
+                d = get_json('https://api.github.com/search/repositories?q='
+                             + quote(f'topic:{topic} fork:false archived:false')
+                             + f'&per_page=100&page={page}', api=True)
+                for row in d['items']:
+                    add(row['full_name'])
+                if len(d['items']) < 100:
+                    break
+        except Exception as exc:
+            print(f'Discovery {topic}: {exc}', file=sys.stderr)
+    return candidates
+
+
 def main():
-    repos = json.loads((ROOT / 'repositories.json').read_text(encoding='utf-8'))['repositories']
-    if len(set(r.casefold() for r in repos)) != len(repos) or not all(REPO_RE.fullmatch(r) for r in repos):
-        raise ValueError('Invalid repository allowlist')
+    config = json.loads((ROOT / 'repositories.json').read_text(encoding='utf-8'))
+    repos = config['repositories']
+    blocked = config.get('blocked_repositories', [])
+    if not all(isinstance(r, str) and REPO_RE.fullmatch(r) for r in repos + blocked):
+        raise ValueError('Invalid repository configuration')
+    seeds = {r.casefold(): r for r in repos}
+    if len(seeds) != len(repos):
+        raise ValueError('Duplicate configured repository')
+    blocked = {r.casefold() for r in blocked}
     official_index = get_json(OFFICIAL, limit=40*1024*1024)
     if official_index.get('schemaVersion') != 2 or not isinstance(official_index.get('items'), list):
         raise ValueError('Unexpected official index')
@@ -156,32 +226,41 @@ def main():
     index = json.loads(index_file.read_text(encoding='utf-8'))
     cache_file = ROOT / 'verified.v2.json'
     cache = json.loads(cache_file.read_text(encoding='utf-8')) if cache_file.exists() else index['items']
-    current = {key(i): i for i in cache if i['repository'].removeprefix('https://github.com/').casefold() in {r.casefold() for r in repos}}
-    status = []
-    for repo in repos:
+    report_file = ROOT / 'discovery.json'
+    previous_report = json.loads(report_file.read_text(encoding='utf-8')) if report_file.exists() else {}
+    candidates = discover_repos(previous_report)
+    # Explicit seeds take precedence, while newly discovered repositories
+    # enter the same validation pipeline instead of a manual whitelist queue.
+    all_repos = dict(seeds)
+    all_repos.update({k: candidates[k] for k in sorted(candidates) if k not in seeds})
+    all_repos = {k: v for k, v in all_repos.items() if k not in blocked}
+    current = {key(i): i for i in cache if i['repository'].removeprefix('https://github.com/').casefold() in all_repos}
+    status, pending = [], []
+    for canonical, repo in all_repos.items():
+        row = {'repository': repo, 'source': 'configured' if canonical in seeds else 'discovered'}
         try:
             found, errors, duplicates = sync_repo(repo, current, official)
             current.update(found)
-            status.append({'repository': repo, 'validated_entries': len(found), 'errors': errors, 'also_in_global': duplicates})
+            row.update(validated_entries=len(found), errors=errors, also_in_global=duplicates)
+            row['status'] = ('partial' if found else 'blocked') if errors else ('published' if found else 'official_only')
+            if errors:
+                pending.append(repo)
         except Exception as exc:
-            status.append({'repository': repo, 'error': str(exc)})
+            row.update(status='blocked', error=str(exc))
+            pending.append(repo)
             print(f'{repo}: {exc}', file=sys.stderr)
-    candidates = set()
-    for topic in ('hana-app', 'oh-apps', 'oh-plugin'):
-        try:
-            d = get_json('https://api.github.com/search/repositories?q=' + quote(f'topic:{topic} fork:false archived:false') + '&per_page=100', api=True)
-            candidates.update(r['full_name'] for r in d['items'] if REPO_RE.fullmatch(r['full_name']))
-        except Exception as exc:
-            print(f'Discovery {topic}: {exc}', file=sys.stderr)
+        status.append(row)
     items = sorted(current.values(), key=key)
-    write_json(ROOT / 'discovery.json', {'repositories': status, 'discovered_unapproved': sorted(candidates - set(repos), key=str.casefold), 'official_comparison_available': True})
+    write_json(report_file, {'repositories': status, 'discovered_unapproved': sorted(pending, key=str.casefold),
+                             'official_comparison_available': True, 'review_mode': 'automatic_package_validation',
+                             'blocked_repositories': sorted(blocked)})
     write_json(cache_file, items)
     public_items = [i for i in items if key(i) not in official]
     if public_items != index['items']:
         index['items'] = public_items
         index['publishedAt'] = dt.datetime.now(dt.timezone.utc).isoformat(timespec='seconds').replace('+00:00', 'Z')
         write_json(index_file, index)
-    print(f'{len(public_items)} verified packages outside Global; inspect discovery.json for skipped packages')
+    print(f'{len(public_items)} validated packages outside Global; inspect discovery.json for skipped packages')
 
 
 if __name__ == '__main__':
