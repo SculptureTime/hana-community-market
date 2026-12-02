@@ -1,1 +1,140 @@
-{}
+{
+  "discovered_unapproved": [
+    "139zbc/HanaAgent-plugins-HanaExcalidraw",
+    "139zbc/HanaAgent-plugins-HanaLocalTTS",
+    "Alex0921001/neo-project-manage",
+    "BrainMozi/hana-reader",
+    "dghy2145-dev/adaptive-thinking-plugin",
+    "Elysia07291207/comfyui-studio",
+    "givfei5-hash/openhanako-voiceloop-app",
+    "gkd2323c/completion-guard",
+    "gkd2323c/hana-rule-system",
+    "gkd2323c/mood-guard",
+    "hayou2002/hana-toolkit",
+    "hayou2002/multi-sense",
+    "hayou2002/wf-hana-app",
+    "Hzl0929/Hana-Session-Porter",
+    "JohnGalt0802/hana-comfyui",
+    "JohnGalt0802/hana-model-viewer",
+    "KhalilYamber/dsh-envoy",
+    "LazyHashBrown/Video-Analyzer",
+    "moononnn/hanabrew",
+    "moononnn/hanako-biaoqingbao",
+    "moononnn/Hanako-chahuahui",
+    "moononnn/hanako-jieyuhua",
+    "moononnn/hanako-moxingxia",
+    "moononnn/hanako-shiguangji",
+    "moononnn/Hanako-tigexing",
+    "moononnn/xianbuzhu",
+    "moononnn/xieyihui",
+    "moononnn/zaiganma",
+    "Nyasers/GitHana",
+    "Nyasers/hana-deepseek-account",
+    "Nyasers/hana-remote-dev",
+    "Nyasers/hana-run-code",
+    "Nyasers/rules-injector",
+    "openhanako-labs/openhanako-audio-player",
+    "openhanako-labs/openhanako-bilibili-intake",
+    "openhanako-labs/openhanako-gallery",
+    "openhanako-labs/openhanako-mail",
+    "openhanako-labs/openhanako-tavern",
+    "qianshanfengyu/qianshanfengyu",
+    "shenmingganlin/image-url-fix",
+    "TheEarlyWinter/fork-chat",
+    "TheEarlyWinter/hana-paper-reader",
+    "TheEarlyWinter/token-tracker",
+    "X-J-S-C/openmontage-studio",
+    "xxisme/hana-weread",
+    "youyongdemao/HanaAgent-answer-choice"
+  ],
+  "official_comparison_available": true,
+  "repositories": [
+    {
+      "also_in_global": [
+        "app/hana-downloader"
+      ],
+      "errors": [],
+      "repository": "JohnGalt0802/hana-downloader",
+      "validated_entries": 0
+    },
+    {
+      "also_in_global": [],
+      "errors": [
+        {
+          "asset": "app-git-save-load-3.6.0.entry.json",
+          "error": "Matching ZIP not unique"
+        }
+      ],
+      "repository": "H-i-m-s/git-save-load",
+      "validated_entries": 0
+    },
+    {
+      "also_in_global": [],
+      "errors": [
+        {
+          "asset": "app-dshana-1.3.6+dsh-0.2.2-rc.5.entry.json",
+          "error": "Release asset URL mismatch"
+        }
+      ],
+      "repository": "Nyasers/DSHana",
+      "validated_entries": 0
+    },
+    {
+      "also_in_global": [
+        "app/session-insight"
+      ],
+      "errors": [],
+      "repository": "youyongdemao/HanaAgent-session-insight",
+      "validated_entries": 0
+    },
+    {
+      "also_in_global": [
+        "app/prompt-optimizer"
+      ],
+      "errors": [],
+      "repository": "youyongdemao/HanaAgent-prompt-optimizer",
+      "validated_entries": 0
+    },
+    {
+      "also_in_global": [],
+      "errors": [],
+      "repository": "139zbc/HanaAgent-plugins-exa-search",
+      "validated_entries": 1
+    },
+    {
+      "also_in_global": [],
+      "errors": [],
+      "repository": "139zbc/HanaAgent-plugins-mineru",
+      "validated_entries": 1
+    },
+    {
+      "also_in_global": [],
+      "errors": [
+        {
+          "asset": "app-dsh-envoy-3.2.0.entry.json",
+          "error": "Release asset URL mismatch"
+        }
+      ],
+      "repository": "KhalilYamber/hana-dsh-bridge",
+      "validated_entries": 0
+    },
+    {
+      "also_in_global": [],
+      "errors": [],
+      "repository": "hayou2002/hana-voice-input",
+      "validated_entries": 1
+    },
+    {
+      "also_in_global": [],
+      "errors": [],
+      "repository": "hayou2002/hana-card-groups",
+      "validated_entries": 1
+    },
+    {
+      "also_in_global": [],
+      "errors": [],
+      "repository": "hayou2002/hana-recipe-studio",
+      "validated_entries": 1
+    }
+  ]
+}
