@@ -1,0 +1,15 @@
+{
+  "repositories": [
+    "JohnGalt0802/hana-downloader",
+    "H-i-m-s/git-save-load",
+    "Nyasers/DSHana",
+    "youyongdemao/HanaAgent-session-insight",
+    "youyongdemao/HanaAgent-prompt-optimizer",
+    "139zbc/HanaAgent-plugins-exa-search",
+    "139zbc/HanaAgent-plugins-mineru",
+    "KhalilYamber/hana-dsh-bridge",
+    "hayou2002/hana-voice-input",
+    "hayou2002/hana-card-groups",
+    "hayou2002/hana-recipe-studio"
+  ]
+}
