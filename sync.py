@@ -116,7 +116,7 @@ def check_zip(data):
             if (not name or name.startswith('/') or '\\' in name
                     or any(p in {'', '.', '..'} or ':' in p for p in parts)
                     or stat.S_ISLNK(m.external_attr >> 16) or m.flag_bits & 1):
-                raise ValueError('Unsafe ZIP path, symlink or encrypted member')
+                raise ValueError(f'Unsafe ZIP path, symlink or encrypted member: {name[:180]!r}')
             normalized = name.rstrip('/').casefold()
             if normalized in names:
                 raise ValueError('Duplicate ZIP path')
@@ -210,19 +210,39 @@ def sync_manifest_release(repo, tag, assets, previous, official):
     zips = [a for a in assets if a['name'].lower().endswith('.zip') and type(a['size']) is int and 0 < a['size'] <= MAX_ZIP]
     if not zips:
         raise PackageUnavailable('No installable Release ZIP; source inspection only', source_info(repo))
-    # Multiple distinct platform packages cannot be safely represented by a
-    # single generic archive. Do not choose a platform arbitrarily.
-    digests = {a.get('digest') for a in zips}
-    if len(zips) > 1 and (None in digests or len(digests) != 1):
-        raise PackageUnavailable('Multiple distinct ZIP variants; manual platform selection required',
+    # A release can contain an App and a companion Skill. Inspect distinct
+    # packages rather than relying on filenames. Only ignore a confirmed Skill;
+    # any unknown or invalid additional ZIP remains a blocker.
+    unique = {}
+    for asset in sorted(zips, key=lambda a: a['name']):
+        digest = asset.get('digest')
+        alias = (digest, asset['size']) if digest and re.fullmatch(r'sha256:[a-f0-9]{64}', digest) else (asset['name'],)
+        unique.setdefault(alias, asset)
+    candidates = []
+    for asset in unique.values():
+        url = asset_url(repo, tag, asset)
+        cached = next((i for i in previous.values() if i['repository'].casefold() == ('https://github.com/' + repo).casefold()
+                       and i['archive']['url'] == url and i['archive']['size'] == asset['size']
+                       and asset.get('digest') == 'sha256:' + i['archive']['sha256']), None)
+        if cached:
+            candidates.append(cached)
+            continue
+        data = fetch(url, asset['size'])
+        try:
+            candidates.append(manifest_item(data, repo, tag, asset))
+        except ValueError as exc:
+            if len(unique) > 1 and str(exc) == 'No root manifest.json; not a confirmed installable App ZIP':
+                # manifest_item already checked the digest, size and ZIP paths.
+                with zipfile.ZipFile(io.BytesIO(data)) as z:
+                    names = [m.filename for m in z.infolist() if not m.is_dir()]
+                    skills = [n for n in names if re.fullmatch(r'(?:[^/]+/)?SKILL\.md', n)]
+                    if len(skills) == 1 and not any(n.rsplit('/', 1)[-1].casefold() == 'manifest.json' for n in names):
+                        continue
+            raise
+    if len(candidates) != 1:
+        raise PackageUnavailable('Multiple distinct ZIP variants or no unique App; manual selection required',
                                  {'release_assets': [asset_url(repo, tag, a) for a in zips]})
-    asset = sorted(zips, key=lambda a: a['name'])[0]
-    url = asset_url(repo, tag, asset)
-    # Reuse previously validated bytes only when the GitHub digest matches.
-    cached = next((i for i in previous.values() if i['repository'].casefold() == ('https://github.com/' + repo).casefold()
-                   and i['archive']['url'] == url and i['archive']['size'] == asset['size']
-                   and asset.get('digest') == 'sha256:' + i['archive']['sha256']), None)
-    item = cached or manifest_item(fetch(url, asset['size']), repo, tag, asset)
+    item = candidates[0]
     k = key(item)
     if k in official:
         return {}, [], ['/'.join(k)]

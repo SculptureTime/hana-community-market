@@ -130,9 +130,47 @@ class SyncTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             manifest_item(data, self.repo, 'v1.0.0', asset)
 
+    def make_other_zip(self, name, contents):
+        import hashlib
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, 'w') as z:
+            for path, value in contents.items():
+                z.writestr(path, value)
+        data = buf.getvalue()
+        asset = dict(name=name, size=len(data), digest='sha256:'+hashlib.sha256(data).hexdigest(),
+                     browser_download_url='https://github.com/author/repo/releases/download/v1.0.0/'+name)
+        return data, asset
+
     def test_manifest_multiple_platforms(self):
         data, asset = self.make_manifest_zip()
-        variant = dict(asset, name='other.zip', digest='sha256:'+'a'*64,
-                       browser_download_url='https://github.com/author/repo/releases/download/v1.0.0/other.zip')
-        with self.assertRaises(PackageUnavailable):
-            sync_manifest_release(self.repo, 'v1.0.0', [asset, variant], {}, set())
+        # Two independently valid runtime archives with distinct bytes.
+        import json
+        other, variant = self.make_other_zip('other.zip', {
+            'manifest.json': json.dumps(dict(manifestVersion=2, id='example', name='Example',
+                version='1.0.0', entry='index.js', minAppVersion='0.1050.9', capabilities=['app/sessions.read'])),
+            'index.js': '/* different platform */'})
+        with patch('sync.fetch', side_effect=lambda url, size: other if url.endswith('other.zip') else data):
+            with self.assertRaises(PackageUnavailable):
+                sync_manifest_release(self.repo, 'v1.0.0', [asset, variant], {}, set())
+
+    def test_companion_skill_does_not_block_app(self):
+        data, asset = self.make_manifest_zip()
+        skill, other = self.make_other_zip('skill.zip', {'router/SKILL.md': '---\nname: router\n---\nTest'})
+        with patch('sync.fetch', side_effect=lambda url, size: skill if url.endswith('skill.zip') else data):
+            found, errors, dup = sync_manifest_release(self.repo, 'v1.0.0', [asset, other], {}, set())
+        self.assertIn(('app','example'), found)
+        self.assertEqual(errors, [])
+
+    def test_unknown_companion_still_blocks(self):
+        data, asset = self.make_manifest_zip()
+        other_data, other = self.make_other_zip('unknown.zip', {'README.md': 'Not a skill'})
+        with patch('sync.fetch', side_effect=lambda url, size: other_data if url.endswith('unknown.zip') else data):
+            with self.assertRaises(ValueError):
+                sync_manifest_release(self.repo, 'v1.0.0', [asset, other], {}, set())
+
+    def test_skill_cannot_hide_nested_manifest(self):
+        data, asset = self.make_manifest_zip()
+        other_data, other = self.make_other_zip('skill.zip', {'SKILL.md': 'Test', 'nested/manifest.json': '{}'})
+        with patch('sync.fetch', side_effect=lambda url, size: other_data if url.endswith('skill.zip') else data):
+            with self.assertRaises(ValueError):
+                sync_manifest_release(self.repo, 'v1.0.0', [asset, other], {}, set())
