@@ -2,7 +2,7 @@ import unittest
 import io
 import zipfile
 from unittest.mock import patch
-from sync import parse_entry, check_transition, check_zip, discover_repos
+from sync import parse_entry, check_transition, check_zip, discover_repos, manifest_item, sync_manifest_release, PackageUnavailable
 
 class SyncTest(unittest.TestCase):
     def setUp(self):
@@ -84,3 +84,55 @@ class SyncTest(unittest.TestCase):
     def test_discovery_failure_keeps_pending(self):
         with patch('sync.get_json', side_effect=OSError('offline')):
             self.assertEqual(discover_repos({'discovered_unapproved': ['Author/Old']}), {'author/old':'Author/Old'})
+
+    def test_identical_digest_aliases(self):
+        self.assets[0]['digest'] = 'sha256:' + 'a'*64
+        self.assets.append(dict(name='alias.zip', size=100, digest='sha256:'+'a'*64,
+                                browser_download_url='https://github.com/author/repo/releases/download/v1.0.0/alias.zip'))
+        self.assertTrue(self.parse()['archive']['url'].endswith('app-example-1.0.0.zip'))
+
+    def make_manifest_zip(self, version=2, caps=None, runtime=True):
+        import json, hashlib
+        buf = io.BytesIO()
+        manifest = dict(manifestVersion=version, id='example', name='Example', version='1.0.0',
+                        entry='index.js', minAppVersion='0.1050.9',
+                        capabilities=['app/sessions.read'] if caps is None else caps)
+        with zipfile.ZipFile(buf, 'w') as z:
+            z.writestr('manifest.json', json.dumps(manifest))
+            if runtime:
+                z.writestr('index.js', '/* test only */')
+        data = buf.getvalue()
+        asset = dict(name='example.zip', size=len(data), digest='sha256:'+hashlib.sha256(data).hexdigest(),
+                     browser_download_url='https://github.com/author/repo/releases/download/v1.0.0/example.zip')
+        return data, asset
+
+    def test_manifest_fallback(self):
+        data, asset = self.make_manifest_zip()
+        item = manifest_item(data, self.repo, 'v1.0.0', asset)
+        self.assertEqual(item['permissions'], [{'capability':'app/sessions.read'}])
+        self.assertEqual(item['publisher'], 'author')
+        with patch('sync.fetch', return_value=data):
+            found, errors, dup = sync_manifest_release(self.repo, 'v1.0.0', [asset], {}, set())
+        self.assertIn(('app','example'), found)
+
+    def test_manifest_legacy_not_published(self):
+        data, asset = self.make_manifest_zip(version=1)
+        with self.assertRaises(PackageUnavailable):
+            manifest_item(data, self.repo, 'v1.0.0', asset)
+
+    def test_manifest_missing_runtime(self):
+        data, asset = self.make_manifest_zip(runtime=False)
+        with self.assertRaises(ValueError):
+            manifest_item(data, self.repo, 'v1.0.0', asset)
+
+    def test_manifest_unknown_permissions(self):
+        data, asset = self.make_manifest_zip(caps=['legacy'])
+        with self.assertRaises(ValueError):
+            manifest_item(data, self.repo, 'v1.0.0', asset)
+
+    def test_manifest_multiple_platforms(self):
+        data, asset = self.make_manifest_zip()
+        variant = dict(asset, name='other.zip', digest='sha256:'+'a'*64,
+                       browser_download_url='https://github.com/author/repo/releases/download/v1.0.0/other.zip')
+        with self.assertRaises(PackageUnavailable):
+            sync_manifest_release(self.repo, 'v1.0.0', [asset, variant], {}, set())

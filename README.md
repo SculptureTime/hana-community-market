@@ -10,3 +10,7 @@ https://raw.githubusercontent.com/SculptureTime/hana-community-market/main/index
 discovery.json 记录每个仓库的发布、官方重复、部分成功或拦截状态及具体错误；待处理项目下一次自动重试。自动校验不等于源码安全审计，不保证社区扩展无恶意代码；安装前仍需检查来源及权限，尤其是本地进程、文件和网络访问权限。兼容性由作者声明。
 
 本地测试：python3 -m unittest discover -s tests -v
+
+### 非标准发布包兼容
+
+扩大搜索到 hana-plugin、openhanako-plugin、hanaagent-plugin 主题以及 HanaAgent/openhanako 插件和应用名称、描述。无 .entry.json 时，单一正式 Release ZIP 必须含根目录 manifestVersion 2 的 manifest.json、已编译的 JS 入口、有效版本和完整 app/ 权限声明；依据 ZIP 实际 SHA-256 生成索引（发布者使用 GitHub 仓库 owner）。同 SHA-256 的重复附件选择标准文件名。旧版 v1、不同平台的多个包、只有源码的项目仍不直接上架，discovery.json 记录原因及可用下载链接或源码结构。不会下载执行或构建第三方源码，不宣称旧版兼容。自动校验不替代客户端真实安装测试。

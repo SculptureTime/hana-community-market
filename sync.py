@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 from urllib.parse import urlsplit, quote, unquote
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 
 ROOT = Path(__file__).resolve().parent
 KINDS = {'app', 'skill', 'recipe', 'connector', 'role', 'bundle', 'sticker-pack'}
@@ -78,7 +79,8 @@ def parse_entry(entry, repo, tag, assets, entry_name):
     candidates = [a for a in assets if a['name'].lower().endswith('.zip') and a['size'] == size]
     exact = [a for a in candidates if a.get('digest') == 'sha256:' + sha]
     if exact:
-        candidates = exact
+        # Identical SHA-256 and size means these are byte-for-byte aliases.
+        candidates = sorted(exact, key=lambda a: (a['name'] != f'{prefix}-{version}.zip', a['name']))[:1]
     else:
         candidates = [a for a in candidates if not a.get('digest')]
     if len(candidates) != 1:
@@ -140,8 +142,101 @@ def check_transition(old, new):
         raise ValueError('Permission declaration changed; review required')
 
 
+class PackageUnavailable(ValueError):
+    def __init__(self, message, details=None):
+        super().__init__(message)
+        self.details = details or {}
+
+
+def source_info(repo):
+    try:
+        files = get_json(f'https://api.github.com/repos/{repo}/contents', api=True)
+        names = {f['name'] for f in files if isinstance(f, dict)}
+        return {'source_indicators': sorted(names & {'manifest.json', 'package.json', 'SKILL.md', 'README.md', 'src', 'app', 'plugins'}),
+                'repository_url': 'https://github.com/' + repo}
+    except Exception:
+        return {'repository_url': 'https://github.com/' + repo}
+
+
+def manifest_item(data, repo, tag, asset):
+    check_zip(data)
+    size = asset['size']
+    sha = hashlib.sha256(data).hexdigest()
+    if len(data) != size or (asset.get('digest') and asset['digest'] != 'sha256:' + sha):
+        raise ValueError('Release ZIP SHA-256 or size mismatch')
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        try:
+            info = z.getinfo('manifest.json')
+        except KeyError:
+            raise ValueError('No root manifest.json; not a confirmed installable App ZIP')
+        if info.file_size > 1024 * 1024:
+            raise ValueError('Manifest exceeds size limit')
+        m = json.loads(z.read(info))
+        if not isinstance(m, dict):
+            raise ValueError('Invalid manifest')
+        details = {'manifest_version': m.get('manifestVersion', 1),
+                   'manifest_id': m.get('id'), 'manifest_name': m.get('name'),
+                   'manifest_release_version': m.get('version'), 'release_url': asset_url(repo, tag, asset)}
+        if m.get('manifestVersion') != 2:
+            raise PackageUnavailable('Legacy manifest v1; v2 market compatibility not established', details)
+        ident, version, name = (m.get(k) for k in ('id', 'version', 'name'))
+        if not isinstance(ident, str) or not ID_RE.fullmatch(ident) or not isinstance(version, str) or not VER_RE.fullmatch(version):
+            raise ValueError('Invalid manifest identity/version')
+        if not isinstance(name, str) or not name.strip():
+            raise ValueError('Invalid manifest name')
+        # Verify the built runtime entry exists; never execute it.
+        entry = m.get('entry')
+        if (not isinstance(entry, str) or not entry.endswith(('.js', '.mjs', '.cjs'))
+                or entry not in z.namelist() or z.getinfo(entry).is_dir()):
+            raise ValueError('Missing compiled App runtime entry')
+        caps = m.get('capabilities')
+        if not isinstance(caps, list) or any(not isinstance(c, str) or not re.fullmatch(r'app/[A-Za-z0-9._-]+', c) for c in caps):
+            raise ValueError('Unknown capability declaration format')
+        min_version = m.get('minAppVersion')
+        if not isinstance(min_version, str) or not re.fullmatch(r'\d+\.\d+\.\d+(?:[-+][A-Za-z0-9.-]+)?', min_version):
+            raise ValueError('Missing/invalid minimum Hana version')
+        # Preserve all declared permissions; use repository owner as publisher
+        # for packages without author-produced marketplace metadata.
+        desc = m.get('description', '')
+        return {'kind': 'app', 'id': ident, 'version': version, 'name': name,
+                'publisher': repo.split('/')[0], 'description': desc if isinstance(desc, str) else '',
+                'permissions': [{'capability': c} for c in dict.fromkeys(caps)],
+                'compatibility': {'minAppVersion': min_version},
+                'archive': {'url': asset_url(repo, tag, asset), 'sha256': sha, 'size': size, 'format': 'zip'},
+                'repository': 'https://github.com/' + repo}
+
+
+def sync_manifest_release(repo, tag, assets, previous, official):
+    zips = [a for a in assets if a['name'].lower().endswith('.zip') and type(a['size']) is int and 0 < a['size'] <= MAX_ZIP]
+    if not zips:
+        raise PackageUnavailable('No installable Release ZIP; source inspection only', source_info(repo))
+    # Multiple distinct platform packages cannot be safely represented by a
+    # single generic archive. Do not choose a platform arbitrarily.
+    digests = {a.get('digest') for a in zips}
+    if len(zips) > 1 and (None in digests or len(digests) != 1):
+        raise PackageUnavailable('Multiple distinct ZIP variants; manual platform selection required',
+                                 {'release_assets': [asset_url(repo, tag, a) for a in zips]})
+    asset = sorted(zips, key=lambda a: a['name'])[0]
+    url = asset_url(repo, tag, asset)
+    # Reuse previously validated bytes only when the GitHub digest matches.
+    cached = next((i for i in previous.values() if i['repository'].casefold() == ('https://github.com/' + repo).casefold()
+                   and i['archive']['url'] == url and i['archive']['size'] == asset['size']
+                   and asset.get('digest') == 'sha256:' + i['archive']['sha256']), None)
+    item = cached or manifest_item(fetch(url, asset['size']), repo, tag, asset)
+    k = key(item)
+    if k in official:
+        return {}, [], ['/'.join(k)]
+    check_transition(previous.get(k), item)
+    return {k: item}, [], []
+
+
 def sync_repo(repo, previous, official):
-    release = get_json(f'https://api.github.com/repos/{repo}/releases/latest', api=True)
+    try:
+        release = get_json(f'https://api.github.com/repos/{repo}/releases/latest', api=True)
+    except HTTPError as exc:
+        if exc.code == 404:
+            raise PackageUnavailable('No stable Release; source inspection only', source_info(repo)) from exc
+        raise
     if release['draft'] or release['prerelease']:
         raise ValueError('Not a stable release')
     tag = release['tag_name']
@@ -150,7 +245,7 @@ def sync_repo(repo, previous, official):
     assets = release['assets']
     entries = [a for a in assets if a['name'].endswith('.entry.json')]
     if not entries:
-        raise ValueError('No official-packer entry file')
+        return sync_manifest_release(repo, tag, assets, previous, official)
     found, errors, duplicates = {}, [], []
     for asset in entries:
         try:
@@ -193,18 +288,21 @@ def discover_repos(previous_report):
         add(repo)
     for row in previous_report.get('repositories', []):
         add(row.get('repository'))
-    for topic in ('hana-app', 'oh-apps', 'oh-plugin'):
+    queries = [(f'topic:{topic}', 10) for topic in ('hana-app', 'oh-apps', 'oh-plugin', 'hana-plugin', 'openhanako-plugin', 'hanaagent-plugin')]
+    queries += [(q, 2) for q in ('HanaAgent extension in:name,description', 'HanaAgent plugin in:name,description',
+                                  'openhanako app in:name,description', 'openhanako plugin in:name,description')]
+    for query, pages in queries:
         try:
-            for page in range(1, 11):
+            for page in range(1, pages + 1):
                 d = get_json('https://api.github.com/search/repositories?q='
-                             + quote(f'topic:{topic} fork:false archived:false')
+                             + quote(f'{query} fork:false archived:false')
                              + f'&per_page=100&page={page}', api=True)
                 for row in d['items']:
                     add(row['full_name'])
                 if len(d['items']) < 100:
                     break
         except Exception as exc:
-            print(f'Discovery {topic}: {exc}', file=sys.stderr)
+            print(f'Discovery {query}: {exc}', file=sys.stderr)
     return candidates
 
 
@@ -247,6 +345,8 @@ def main():
                 pending.append(repo)
         except Exception as exc:
             row.update(status='blocked', error=str(exc))
+            if isinstance(exc, PackageUnavailable):
+                row.update(exc.details)
             pending.append(repo)
             print(f'{repo}: {exc}', file=sys.stderr)
         status.append(row)
