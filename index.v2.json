@@ -3,6 +3,53 @@
     {
       "archive": {
         "format": "zip",
+        "sha256": "c04b45e07e4db13d55a9a770ca8e9ed533d5bb9dc0aa82b6476e3fbc20425ff1",
+        "size": 2783719,
+        "url": "https://github.com/dghy2145-dev/adaptive-thinking-plugin/releases/download/v0.3.4/adaptive-thinking-plugin-0.3.4.zip"
+      },
+      "compatibility": {
+        "minAppVersion": "0.1050.9"
+      },
+      "description": "按当前任务与近期对话选择当前会话的思考档位，保留手动优先，并记录每轮实际档位。",
+      "id": "adaptive-thinking-plugin",
+      "kind": "app",
+      "name": "任务自适应思考深度",
+      "permissions": [
+        {
+          "capability": "app/hooks.session-input"
+        },
+        {
+          "capability": "app/hooks.observe"
+        },
+        {
+          "capability": "app/input.status"
+        },
+        {
+          "capability": "app/session.thinking-level"
+        },
+        {
+          "capability": "app/sessions.read"
+        },
+        {
+          "capability": "app/agents.read"
+        },
+        {
+          "capability": "app/sessions.manage"
+        },
+        {
+          "capability": "app/tools.expose-to-model"
+        },
+        {
+          "capability": "app/models.infer"
+        }
+      ],
+      "publisher": "dghy2145-dev",
+      "repository": "https://github.com/dghy2145-dev/adaptive-thinking-plugin",
+      "version": "0.3.4"
+    },
+    {
+      "archive": {
+        "format": "zip",
         "sha256": "e56389f61751e25ce334dab6eaeb1cedd01c5e1b68510f616734393863a8d694",
         "size": 2823760,
         "url": "https://github.com/gkd2323c/completion-guard/releases/download/v0.1.0/app-completion-guard-0.1.0.zip"
@@ -332,6 +379,42 @@
     {
       "archive": {
         "format": "zip",
+        "sha256": "38c1f601e1aca2234fc2e57edecc69efeec2b398dbeca6380201ea9af477c2ed",
+        "size": 103301,
+        "url": "https://github.com/ji-or-ji/hanako-pc-status/releases/download/v1.1.0/app-pc-status-1.1.0.zip"
+      },
+      "compatibility": {
+        "minAppVersion": "1.3.6-beta"
+      },
+      "description": "感知本机状态：电量、电源计划、负载与剩余空间；周期性注入当前时间；监测网络状态变动。",
+      "icon": "data:image/png;base64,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",
+      "id": "pc-status",
+      "kind": "app",
+      "name": "PC Status",
+      "permissions": [
+        {
+          "capability": "app/tools.expose-to-model"
+        },
+        {
+          "capability": "app/process.spawn"
+        },
+        {
+          "capability": "app/hooks.tools-pre-execute"
+        },
+        {
+          "capability": "app/hooks.tools-post-execute"
+        },
+        {
+          "capability": "app/hooks.agent-before-start"
+        }
+      ],
+      "publisher": "ji-or-ji",
+      "repository": "https://github.com/ji-or-ji/hanako-pc-status",
+      "version": "1.1.0"
+    },
+    {
+      "archive": {
+        "format": "zip",
         "sha256": "805de2c4fa9c4c29bcfc5f559749671df7793ae1737cf20995dda1b3ef8c96f4",
         "size": 1783171,
         "url": "https://github.com/hayou2002/hana-recipe-studio/releases/download/v0.0.2/app-recipe-studio-0.0.2.zip"
@@ -365,6 +448,71 @@
     {
       "archive": {
         "format": "zip",
+        "sha256": "620de91e3e4d1b3f3b6802122797fe3f3389c41f0b34927b369bdfd6ed364a94",
+        "size": 3016203,
+        "url": "https://github.com/TheEarlyWinter/token-tracker/releases/download/v7.3.2/token-tracker-v7.3.2.zip"
+      },
+      "compatibility": {
+        "minAppVersion": "0.1050.9"
+      },
+      "description": "展示所有 Agent 的 Token 消耗统计，支持按时间、Agent、模型筛选和下钻。",
+      "id": "token-tracker",
+      "kind": "app",
+      "name": "Token 用量",
+      "permissions": [
+        {
+          "capability": "app/usage.read"
+        },
+        {
+          "capability": "app/runtime.execute"
+        },
+        {
+          "capability": "app/runtime.local-machine"
+        },
+        {
+          "capability": "app/runtime.network"
+        },
+        {
+          "capability": "app/input.status"
+        },
+        {
+          "capability": "app/hooks.provider-before-request"
+        },
+        {
+          "capability": "app/hooks.observe"
+        },
+        {
+          "capability": "app/hooks.messages-post-assistant"
+        },
+        {
+          "capability": "app/provider.credentials.read"
+        },
+        {
+          "capability": "app/agents.read"
+        },
+        {
+          "capability": "app/sessions.read"
+        },
+        {
+          "capability": "app/media.tasks.read"
+        },
+        {
+          "capability": "app/ui.clipboard-write"
+        },
+        {
+          "capability": "app/ui.open-external"
+        },
+        {
+          "capability": "app/resources.write"
+        }
+      ],
+      "publisher": "TheEarlyWinter",
+      "repository": "https://github.com/TheEarlyWinter/token-tracker",
+      "version": "7.3.2"
+    },
+    {
+      "archive": {
+        "format": "zip",
         "sha256": "185fab254dfe12acde1cc6159631e1d690138e3b6cde702414401dddadf83ff9",
         "size": 1933600,
         "url": "https://github.com/hayou2002/hana-voice-input/releases/download/v0.0.2/voice-input-0.0.2.zip"
@@ -388,7 +536,7 @@
     }
   ],
   "name": "Hana Community Market",
-  "publishedAt": "2026-12-02T10:16:49Z",
+  "publishedAt": "2026-12-02T10:23:13Z",
   "schemaVersion": 2,
   "sourceId": "sculpturetime-community"
 }

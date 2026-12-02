@@ -1,12 +1,19 @@
 {
   "blocked_repositories": [],
   "discovered_unapproved": [
+    "acoolalien/hanako-todo-plugin",
     "BrainMozi/hana-reader",
-    "dghy2145-dev/adaptive-thinking-plugin",
+    "chinlinglain-collab/hanako-api-stability-plugin",
+    "dongshuangcheng/cashier-drawer",
+    "easonlao/hana-hindsight",
     "hayou2002/hana-toolkit",
     "hayou2002/wf-hana-app",
+    "hyjump/hanako-bilibili-intake",
     "KhalilYamber/hana-dsh-bridge",
     "LazyHashBrown/Video-Analyzer",
+    "liliMozi/OH-Plugins",
+    "Meorny/hub-index",
+    "miaoyongxu/hana-magpie",
     "moononnn/hanabrew",
     "moononnn/hanako-biaoqingbao",
     "moononnn/hanako-jieyuhua",
@@ -20,12 +27,19 @@
     "Nyasers/hana-remote-dev",
     "Nyasers/hana-run-code",
     "Nyasers/rules-injector",
-    "openhanako-labs/openhanako-tavern",
+    "openhanako-labs/openhanako-crystal-speech",
+    "phantomglowmoonlight-lang/taskloop",
     "qianshanfengyu/qianshanfengyu",
+    "Shunjun/hanako-plugin-code-agent",
+    "tareusgf-jpg/hana-canvas-adapter",
     "TheEarlyWinter/hana-paper-reader",
-    "TheEarlyWinter/token-tracker",
+    "TheEarlyWinter/twinkstar-web-access",
+    "tiancuocuo/hanaagent-ssh-remote",
     "X-J-S-C/openmontage-studio",
-    "xxisme/hana-weread"
+    "xxisme/hana-weread",
+    "Yourleler/Enigma-desktop",
+    "yueeeee8588/bilibili-learner",
+    "yueeeee8588/choice-cards"
   ],
   "official_comparison_available": true,
   "repositories": [
@@ -153,6 +167,12 @@
       "validated_entries": 0
     },
     {
+      "error": "Unsafe ZIP path, symlink or encrypted member",
+      "repository": "acoolalien/hanako-todo-plugin",
+      "source": "discovered",
+      "status": "blocked"
+    },
+    {
       "also_in_global": [
         "app/neo-project-manage-v2"
       ],
@@ -163,15 +183,46 @@
       "validated_entries": 0
     },
     {
-      "error": "No official-packer entry file",
+      "error": "Unsafe ZIP path, symlink or encrypted member",
       "repository": "BrainMozi/hana-reader",
       "source": "discovered",
       "status": "blocked"
     },
     {
-      "error": "No official-packer entry file",
+      "error": "No installable Release ZIP; source inspection only",
+      "repository": "chinlinglain-collab/hanako-api-stability-plugin",
+      "repository_url": "https://github.com/chinlinglain-collab/hanako-api-stability-plugin",
+      "source": "discovered",
+      "source_indicators": [
+        "README.md",
+        "manifest.json"
+      ],
+      "status": "blocked"
+    },
+    {
+      "also_in_global": [],
+      "errors": [],
       "repository": "dghy2145-dev/adaptive-thinking-plugin",
       "source": "discovered",
+      "status": "published",
+      "validated_entries": 1
+    },
+    {
+      "error": "No root manifest.json; not a confirmed installable App ZIP",
+      "repository": "dongshuangcheng/cashier-drawer",
+      "source": "discovered",
+      "status": "blocked"
+    },
+    {
+      "error": "No stable Release; source inspection only",
+      "repository": "easonlao/hana-hindsight",
+      "repository_url": "https://github.com/easonlao/hana-hindsight",
+      "source": "discovered",
+      "source_indicators": [
+        "README.md",
+        "manifest.json",
+        "package.json"
+      ],
       "status": "blocked"
     },
     {
@@ -219,9 +270,14 @@
       "validated_entries": 1
     },
     {
-      "error": "No official-packer entry file",
+      "error": "No installable Release ZIP; source inspection only",
       "repository": "hayou2002/hana-toolkit",
+      "repository_url": "https://github.com/hayou2002/hana-toolkit",
       "source": "discovered",
+      "source_indicators": [
+        "README.md",
+        "package.json"
+      ],
       "status": "blocked"
     },
     {
@@ -233,9 +289,26 @@
       "validated_entries": 1
     },
     {
-      "error": "No official-packer entry file",
+      "error": "No installable Release ZIP; source inspection only",
       "repository": "hayou2002/wf-hana-app",
+      "repository_url": "https://github.com/hayou2002/wf-hana-app",
       "source": "discovered",
+      "source_indicators": [
+        "README.md",
+        "SKILL.md"
+      ],
+      "status": "blocked"
+    },
+    {
+      "error": "No stable Release; source inspection only",
+      "repository": "hyjump/hanako-bilibili-intake",
+      "repository_url": "https://github.com/hyjump/hanako-bilibili-intake",
+      "source": "discovered",
+      "source_indicators": [
+        "README.md",
+        "manifest.json",
+        "package.json"
+      ],
       "status": "blocked"
     },
     {
@@ -247,6 +320,14 @@
       "source": "discovered",
       "status": "official_only",
       "validated_entries": 0
+    },
+    {
+      "also_in_global": [],
+      "errors": [],
+      "repository": "ji-or-ji/hanako-pc-status",
+      "source": "discovered",
+      "status": "published",
+      "validated_entries": 1
     },
     {
       "also_in_global": [
@@ -277,19 +358,55 @@
       "validated_entries": 1
     },
     {
-      "error": "HTTP Error 404: Not Found",
+      "error": "No stable Release; source inspection only",
       "repository": "LazyHashBrown/Video-Analyzer",
+      "repository_url": "https://github.com/LazyHashBrown/Video-Analyzer",
+      "source": "discovered",
+      "source_indicators": [
+        "README.md"
+      ],
+      "status": "blocked"
+    },
+    {
+      "error": "No root manifest.json; not a confirmed installable App ZIP",
+      "repository": "liliMozi/OH-Plugins",
       "source": "discovered",
       "status": "blocked"
     },
     {
-      "error": "No official-packer entry file",
+      "error": "No stable Release; source inspection only",
+      "repository": "Meorny/hub-index",
+      "repository_url": "https://github.com/Meorny/hub-index",
+      "source": "discovered",
+      "source_indicators": [
+        "README.md"
+      ],
+      "status": "blocked"
+    },
+    {
+      "error": "Legacy manifest v1; v2 market compatibility not established",
+      "manifest_id": "hana-magpie",
+      "manifest_name": "Hana Magpie",
+      "manifest_release_version": "1.0.0",
+      "manifest_version": 1,
+      "release_url": "https://github.com/miaoyongxu/hana-magpie/releases/download/v1.0.0/hana-magpie.zip",
+      "repository": "miaoyongxu/hana-magpie",
+      "source": "discovered",
+      "status": "blocked"
+    },
+    {
+      "error": "No root manifest.json; not a confirmed installable App ZIP",
       "repository": "moononnn/hanabrew",
       "source": "discovered",
       "status": "blocked"
     },
     {
-      "error": "No official-packer entry file",
+      "error": "Legacy manifest v1; v2 market compatibility not established",
+      "manifest_id": "biaoqingbao",
+      "manifest_name": "表情包",
+      "manifest_release_version": "0.34.61",
+      "manifest_version": 1,
+      "release_url": "https://github.com/moononnn/hanako-biaoqingbao/releases/download/v0.34.61/hanako-biaoqingbao-v0.34.61.zip",
       "repository": "moononnn/hanako-biaoqingbao",
       "source": "discovered",
       "status": "blocked"
@@ -305,51 +422,72 @@
       "validated_entries": 0
     },
     {
-      "error": "No official-packer entry file",
+      "error": "Legacy manifest v1; v2 market compatibility not established",
+      "manifest_id": "jiegehua",
+      "manifest_name": "解语花",
+      "manifest_release_version": "1.0.97",
+      "manifest_version": 1,
+      "release_url": "https://github.com/moononnn/hanako-jieyuhua/releases/download/v1.0.97/jiegehua-v1.0.97.zip",
       "repository": "moononnn/hanako-jieyuhua",
       "source": "discovered",
       "status": "blocked"
     },
     {
-      "error": "No official-packer entry file",
+      "error": "Legacy manifest v1; v2 market compatibility not established",
+      "manifest_id": "moxingxia",
+      "manifest_name": "模型匣",
+      "manifest_release_version": "0.1.22",
+      "manifest_version": 1,
+      "release_url": "https://github.com/moononnn/hanako-moxingxia/releases/download/v0.1.22/moxingxia-v0.1.22.zip",
       "repository": "moononnn/hanako-moxingxia",
       "source": "discovered",
       "status": "blocked"
     },
     {
-      "error": "No official-packer entry file",
+      "error": "No root manifest.json; not a confirmed installable App ZIP",
       "repository": "moononnn/hanako-shiguangji",
       "source": "discovered",
       "status": "blocked"
     },
     {
-      "error": "No official-packer entry file",
+      "error": "Unsafe ZIP path, symlink or encrypted member",
       "repository": "moononnn/Hanako-tigexing",
       "source": "discovered",
       "status": "blocked"
     },
     {
-      "error": "No official-packer entry file",
+      "error": "Legacy manifest v1; v2 market compatibility not established",
+      "manifest_id": "work-visit",
+      "manifest_name": "闲不住",
+      "manifest_release_version": "3.1.63",
+      "manifest_version": 1,
+      "release_url": "https://github.com/moononnn/xianbuzhu/releases/download/v3.1.63/xianbuzhu-v3.1.63.zip",
       "repository": "moononnn/xianbuzhu",
       "source": "discovered",
       "status": "blocked"
     },
     {
-      "error": "No official-packer entry file",
+      "error": "Unsafe ZIP path, symlink or encrypted member",
       "repository": "moononnn/xieyihui",
       "source": "discovered",
       "status": "blocked"
     },
     {
-      "error": "No official-packer entry file",
+      "error": "Unsafe ZIP path, symlink or encrypted member",
       "repository": "moononnn/zaiganma",
       "source": "discovered",
       "status": "blocked"
     },
     {
-      "error": "HTTP Error 404: Not Found",
+      "error": "No stable Release; source inspection only",
       "repository": "Nyasers/GitHana",
+      "repository_url": "https://github.com/Nyasers/GitHana",
       "source": "discovered",
+      "source_indicators": [
+        "README.md",
+        "manifest.json",
+        "package.json"
+      ],
       "status": "blocked"
     },
     {
@@ -363,19 +501,35 @@
       "validated_entries": 0
     },
     {
-      "error": "No official-packer entry file",
+      "error": "Multiple distinct ZIP variants; manual platform selection required",
+      "release_assets": [
+        "https://github.com/Nyasers/hana-remote-dev/releases/download/v0.12.1/hana-remote-dev-0.12.1-Linux-x64.zip",
+        "https://github.com/Nyasers/hana-remote-dev/releases/download/v0.12.1/hana-remote-dev-0.12.1-macOS-arm64.zip",
+        "https://github.com/Nyasers/hana-remote-dev/releases/download/v0.12.1/hana-remote-dev-0.12.1-Windows-x64.zip"
+      ],
       "repository": "Nyasers/hana-remote-dev",
       "source": "discovered",
       "status": "blocked"
     },
     {
-      "error": "HTTP Error 404: Not Found",
+      "error": "No stable Release; source inspection only",
       "repository": "Nyasers/hana-run-code",
+      "repository_url": "https://github.com/Nyasers/hana-run-code",
       "source": "discovered",
+      "source_indicators": [
+        "README.md",
+        "package.json",
+        "src"
+      ],
       "status": "blocked"
     },
     {
-      "error": "No official-packer entry file",
+      "error": "Legacy manifest v1; v2 market compatibility not established",
+      "manifest_id": "rules-injector",
+      "manifest_name": "规则注入器",
+      "manifest_release_version": "0.9.4",
+      "manifest_version": 1,
+      "release_url": "https://github.com/Nyasers/rules-injector/releases/download/v0.9.4/rules-injector-0.9.4.zip",
       "repository": "Nyasers/rules-injector",
       "source": "discovered",
       "status": "blocked"
@@ -401,6 +555,17 @@
       "validated_entries": 0
     },
     {
+      "error": "No stable Release; source inspection only",
+      "repository": "openhanako-labs/openhanako-crystal-speech",
+      "repository_url": "https://github.com/openhanako-labs/openhanako-crystal-speech",
+      "source": "discovered",
+      "source_indicators": [
+        "README.md",
+        "manifest.json"
+      ],
+      "status": "blocked"
+    },
+    {
       "also_in_global": [
         "app/hanako-gallery"
       ],
@@ -421,22 +586,56 @@
       "validated_entries": 0
     },
     {
-      "also_in_global": [],
-      "errors": [
-        {
-          "asset": "app-eleckoi-tavern-0.6.0.entry.json",
-          "error": "Matching ZIP absent or ambiguous (size/SHA-256)"
-        }
+      "also_in_global": [
+        "app/peikan"
       ],
-      "repository": "openhanako-labs/openhanako-tavern",
+      "errors": [],
+      "repository": "openhanako-labs/openhanako-peikan",
       "source": "discovered",
-      "status": "blocked",
+      "status": "official_only",
       "validated_entries": 0
     },
     {
-      "error": "HTTP Error 404: Not Found",
-      "repository": "qianshanfengyu/qianshanfengyu",
+      "also_in_global": [
+        "app/skin-wardrobe"
+      ],
+      "errors": [],
+      "repository": "openhanako-labs/openhanako-skin-wardrobe",
       "source": "discovered",
+      "status": "official_only",
+      "validated_entries": 0
+    },
+    {
+      "also_in_global": [
+        "app/eleckoi-tavern"
+      ],
+      "errors": [],
+      "repository": "openhanako-labs/openhanako-tavern",
+      "source": "discovered",
+      "status": "official_only",
+      "validated_entries": 0
+    },
+    {
+      "error": "No stable Release; source inspection only",
+      "repository": "phantomglowmoonlight-lang/taskloop",
+      "repository_url": "https://github.com/phantomglowmoonlight-lang/taskloop",
+      "source": "discovered",
+      "source_indicators": [
+        "README.md",
+        "manifest.json",
+        "package.json"
+      ],
+      "status": "blocked"
+    },
+    {
+      "error": "No stable Release; source inspection only",
+      "repository": "qianshanfengyu/qianshanfengyu",
+      "repository_url": "https://github.com/qianshanfengyu/qianshanfengyu",
+      "source": "discovered",
+      "source_indicators": [
+        "README.md",
+        "package.json"
+      ],
       "status": "blocked"
     },
     {
@@ -448,6 +647,29 @@
       "validated_entries": 1
     },
     {
+      "error": "Legacy manifest v1; v2 market compatibility not established",
+      "manifest_id": "code-agent",
+      "manifest_name": "Code Agent",
+      "manifest_release_version": "0.1.13",
+      "manifest_version": 1,
+      "release_url": "https://github.com/Shunjun/hanako-plugin-code-agent/releases/download/v0.1.13/hanako-plugin-code-agent-v0.1.13.zip",
+      "repository": "Shunjun/hanako-plugin-code-agent",
+      "source": "discovered",
+      "status": "blocked"
+    },
+    {
+      "error": "No stable Release; source inspection only",
+      "repository": "tareusgf-jpg/hana-canvas-adapter",
+      "repository_url": "https://github.com/tareusgf-jpg/hana-canvas-adapter",
+      "source": "discovered",
+      "source_indicators": [
+        "README.md",
+        "manifest.json",
+        "package.json"
+      ],
+      "status": "blocked"
+    },
+    {
       "also_in_global": [],
       "errors": [],
       "repository": "TheEarlyWinter/fork-chat",
@@ -456,27 +678,79 @@
       "validated_entries": 1
     },
     {
-      "error": "No official-packer entry file",
+      "error": "Legacy manifest v1; v2 market compatibility not established",
+      "manifest_id": "hana-paper-reader",
+      "manifest_name": "Hana Paper Reader",
+      "manifest_release_version": "0.9.0",
+      "manifest_version": 1,
+      "release_url": "https://github.com/TheEarlyWinter/hana-paper-reader/releases/download/v0.9.0/hana-paper-reader-0.9.0.zip",
       "repository": "TheEarlyWinter/hana-paper-reader",
       "source": "discovered",
       "status": "blocked"
     },
     {
-      "error": "No official-packer entry file",
+      "also_in_global": [],
+      "errors": [],
       "repository": "TheEarlyWinter/token-tracker",
+      "source": "discovered",
+      "status": "published",
+      "validated_entries": 1
+    },
+    {
+      "error": "Multiple distinct ZIP variants; manual platform selection required",
+      "release_assets": [
+        "https://github.com/TheEarlyWinter/twinkstar-web-access/releases/download/v1.1.1/twinkstar-browser-router-skill-v1.1.1.zip",
+        "https://github.com/TheEarlyWinter/twinkstar-web-access/releases/download/v1.1.1/twinkstar-web-access-v1.1.1.zip"
+      ],
+      "repository": "TheEarlyWinter/twinkstar-web-access",
       "source": "discovered",
       "status": "blocked"
     },
     {
-      "error": "No official-packer entry file",
+      "error": "No stable Release; source inspection only",
+      "repository": "tiancuocuo/hanaagent-ssh-remote",
+      "repository_url": "https://github.com/tiancuocuo/hanaagent-ssh-remote",
+      "source": "discovered",
+      "source_indicators": [
+        "README.md",
+        "manifest.json",
+        "package.json"
+      ],
+      "status": "blocked"
+    },
+    {
+      "error": "Legacy manifest v1; v2 market compatibility not established",
+      "manifest_id": "openmontage-studio",
+      "manifest_name": "OpenMontage Studio",
+      "manifest_release_version": "0.4.12",
+      "manifest_version": 1,
+      "release_url": "https://github.com/X-J-S-C/openmontage-studio/releases/download/v0.4.12/openmontage-studio-v0.4.12.zip",
       "repository": "X-J-S-C/openmontage-studio",
       "source": "discovered",
       "status": "blocked"
     },
     {
-      "error": "HTTP Error 404: Not Found",
+      "error": "No stable Release; source inspection only",
       "repository": "xxisme/hana-weread",
+      "repository_url": "https://github.com/xxisme/hana-weread",
       "source": "discovered",
+      "source_indicators": [
+        "README.md",
+        "manifest.json",
+        "package.json"
+      ],
+      "status": "blocked"
+    },
+    {
+      "error": "No stable Release; source inspection only",
+      "repository": "Yourleler/Enigma-desktop",
+      "repository_url": "https://github.com/Yourleler/Enigma-desktop",
+      "source": "discovered",
+      "source_indicators": [
+        "README.md",
+        "package.json",
+        "plugins"
+      ],
       "status": "blocked"
     },
     {
@@ -488,6 +762,28 @@
       "source": "discovered",
       "status": "official_only",
       "validated_entries": 0
+    },
+    {
+      "error": "No stable Release; source inspection only",
+      "repository": "yueeeee8588/bilibili-learner",
+      "repository_url": "https://github.com/yueeeee8588/bilibili-learner",
+      "source": "discovered",
+      "source_indicators": [
+        "README.md",
+        "SKILL.md"
+      ],
+      "status": "blocked"
+    },
+    {
+      "error": "No stable Release; source inspection only",
+      "repository": "yueeeee8588/choice-cards",
+      "repository_url": "https://github.com/yueeeee8588/choice-cards",
+      "source": "discovered",
+      "source_indicators": [
+        "README.md",
+        "manifest.json"
+      ],
+      "status": "blocked"
     }
   ],
   "review_mode": "automatic_package_validation"
