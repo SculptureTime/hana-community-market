@@ -167,7 +167,7 @@
       "validated_entries": 0
     },
     {
-      "error": "Unsafe ZIP path, symlink or encrypted member",
+      "error": "Unsafe ZIP path, symlink or encrypted member: 'todo\\\\index.js'",
       "repository": "acoolalien/hanako-todo-plugin",
       "source": "discovered",
       "status": "blocked"
@@ -183,7 +183,7 @@
       "validated_entries": 0
     },
     {
-      "error": "Unsafe ZIP path, symlink or encrypted member",
+      "error": "Unsafe ZIP path, symlink or encrypted member: 'assets\\\\collapse-wave.png'",
       "repository": "BrainMozi/hana-reader",
       "source": "discovered",
       "status": "blocked"
@@ -450,7 +450,7 @@
       "status": "blocked"
     },
     {
-      "error": "Unsafe ZIP path, symlink or encrypted member",
+      "error": "Unsafe ZIP path, symlink or encrypted member: 'lib\\\\abnormal-copy.js'",
       "repository": "moononnn/Hanako-tigexing",
       "source": "discovered",
       "status": "blocked"
@@ -467,13 +467,13 @@
       "status": "blocked"
     },
     {
-      "error": "Unsafe ZIP path, symlink or encrypted member",
+      "error": "Unsafe ZIP path, symlink or encrypted member: 'python\\\\app-icon.png'",
       "repository": "moononnn/xieyihui",
       "source": "discovered",
       "status": "blocked"
     },
     {
-      "error": "Unsafe ZIP path, symlink or encrypted member",
+      "error": "Unsafe ZIP path, symlink or encrypted member: 'public\\\\app.js'",
       "repository": "moononnn/zaiganma",
       "source": "discovered",
       "status": "blocked"
@@ -501,12 +501,12 @@
       "validated_entries": 0
     },
     {
-      "error": "Multiple distinct ZIP variants; manual platform selection required",
-      "release_assets": [
-        "https://github.com/Nyasers/hana-remote-dev/releases/download/v0.12.1/hana-remote-dev-0.12.1-Linux-x64.zip",
-        "https://github.com/Nyasers/hana-remote-dev/releases/download/v0.12.1/hana-remote-dev-0.12.1-macOS-arm64.zip",
-        "https://github.com/Nyasers/hana-remote-dev/releases/download/v0.12.1/hana-remote-dev-0.12.1-Windows-x64.zip"
-      ],
+      "error": "Legacy manifest v1; v2 market compatibility not established",
+      "manifest_id": "hana-remote-dev",
+      "manifest_name": "Remote Development",
+      "manifest_release_version": "0.12.1",
+      "manifest_version": 1,
+      "release_url": "https://github.com/Nyasers/hana-remote-dev/releases/download/v0.12.1/hana-remote-dev-0.12.1-Linux-x64.zip",
       "repository": "Nyasers/hana-remote-dev",
       "source": "discovered",
       "status": "blocked"
@@ -697,11 +697,12 @@
       "validated_entries": 1
     },
     {
-      "error": "Multiple distinct ZIP variants; manual platform selection required",
-      "release_assets": [
-        "https://github.com/TheEarlyWinter/twinkstar-web-access/releases/download/v1.1.1/twinkstar-browser-router-skill-v1.1.1.zip",
-        "https://github.com/TheEarlyWinter/twinkstar-web-access/releases/download/v1.1.1/twinkstar-web-access-v1.1.1.zip"
-      ],
+      "error": "Legacy manifest v1; v2 market compatibility not established",
+      "manifest_id": "twinkstar-web-access",
+      "manifest_name": "Twinkstar & Chromium Web Access",
+      "manifest_release_version": "1.1.1",
+      "manifest_version": 1,
+      "release_url": "https://github.com/TheEarlyWinter/twinkstar-web-access/releases/download/v1.1.1/twinkstar-web-access-v1.1.1.zip",
       "repository": "TheEarlyWinter/twinkstar-web-access",
       "source": "discovered",
       "status": "blocked"
