@@ -7,6 +7,7 @@
     "dongshuangcheng/cashier-drawer",
     "easonlao/hana-hindsight",
     "hayou2002/hana-toolkit",
+    "hayou2002/hana-voice-input",
     "hayou2002/wf-hana-app",
     "hyjump/hanako-bilibili-intake",
     "KhalilYamber/hana-dsh-bridge",
@@ -124,11 +125,16 @@
     },
     {
       "also_in_global": [],
-      "errors": [],
+      "errors": [
+        {
+          "asset": "app-voice-input-0.0.3.entry.json",
+          "error": "Permission declaration changed; review required"
+        }
+      ],
       "repository": "hayou2002/hana-voice-input",
       "source": "configured",
-      "status": "published",
-      "validated_entries": 1
+      "status": "blocked",
+      "validated_entries": 0
     },
     {
       "also_in_global": [],
