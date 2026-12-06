@@ -216,15 +216,46 @@
   {
     "archive": {
       "format": "zip",
-      "sha256": "167bd43224e9205256b05c2cb7e81cec8419ab7e9cae7b66e6f440c940e608f5",
-      "size": 141411,
-      "url": "https://github.com/hayou2002/hana-card-groups/releases/download/v0.0.3/app-hana-card-groups-0.0.3.zip"
+      "sha256": "982804e9103153a7f2fbbe8db56b52c7936ac539caaba609b66e7b5a9d8fc3ff",
+      "size": 1442096,
+      "url": "https://github.com/hayou2002/hana-advisor/releases/download/v0.1.3/hana-advisor-0.1.3.zip"
+    },
+    "compatibility": {
+      "minAppVersion": "1.6.22-beta"
+    },
+    "description": "动手前把当前会话交给第二个模型审阅：核对需求、指出风险、检查之前的建议有没有落实。",
+    "id": "hana-advisor",
+    "kind": "app",
+    "name": "Hana 顾问",
+    "permissions": [
+      {
+        "capability": "app/hooks.agent-before-start"
+      },
+      {
+        "capability": "app/models.infer"
+      },
+      {
+        "capability": "app/sessions.read"
+      },
+      {
+        "capability": "app/tools.expose-to-model"
+      }
+    ],
+    "publisher": "hayou2002",
+    "repository": "https://github.com/hayou2002/hana-advisor",
+    "version": "0.1.3"
+  },
+  {
+    "archive": {
+      "format": "zip",
+      "sha256": "116eed3f584b00a84a23d077ffae4686f479d788605317bb30ae8be67cb1b30b",
+      "size": 71922,
+      "url": "https://github.com/hayou2002/hana-card-groups/releases/download/v0.0.4/hana-card-groups-0.0.4.zip"
     },
     "compatibility": {
       "minAppVersion": "1.5.118-beta"
     },
     "description": "给 Hana 卡片中心增加右侧多选成组、分类折叠与自定义组名、封面、图标。",
-    "icon": "data:image/png;base64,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",
     "id": "hana-card-groups",
     "kind": "app",
     "name": "卡片收纳",
@@ -235,7 +266,30 @@
     ],
     "publisher": "hayou2002",
     "repository": "https://github.com/hayou2002/hana-card-groups",
-    "version": "0.0.3"
+    "version": "0.0.4"
+  },
+  {
+    "archive": {
+      "format": "zip",
+      "sha256": "227490ef79dbd21be2fe3525f47187a0755b6ca022918ec05ecba752901867ce",
+      "size": 38560,
+      "url": "https://github.com/hayou2002/hana-casual-hide/releases/download/v0.1.1/hana-casual-hide-0.1.1.zip"
+    },
+    "compatibility": {
+      "minAppVersion": "1.6.20-beta"
+    },
+    "description": "把左侧搜索框下方的助手闲聊入口整块收起，普通会话不受影响。设置入口是卡片，详细设置放在右侧功能面板。",
+    "id": "hana-casual-hide",
+    "kind": "app",
+    "name": "闲聊隐藏",
+    "permissions": [
+      {
+        "capability": "app/process.spawn"
+      }
+    ],
+    "publisher": "hayou2002",
+    "repository": "https://github.com/hayou2002/hana-casual-hide",
+    "version": "0.1.1"
   },
   {
     "archive": {
@@ -414,9 +468,9 @@
   {
     "archive": {
       "format": "zip",
-      "sha256": "805de2c4fa9c4c29bcfc5f559749671df7793ae1737cf20995dda1b3ef8c96f4",
-      "size": 1783171,
-      "url": "https://github.com/hayou2002/hana-recipe-studio/releases/download/v0.0.2/app-recipe-studio-0.0.2.zip"
+      "sha256": "4fa832425182aa459189eeca9e24b84e45888a0e1e9793f126674a7b510d6572",
+      "size": 1786805,
+      "url": "https://github.com/hayou2002/hana-recipe-studio/releases/download/v0.0.3/app-recipe-studio-0.0.3.zip"
     },
     "compatibility": {
       "minAppVersion": "1.5.118-beta"
@@ -442,7 +496,7 @@
     ],
     "publisher": "hayou2002",
     "repository": "https://github.com/hayou2002/hana-recipe-studio",
-    "version": "0.0.2"
+    "version": "0.0.3"
   },
   {
     "archive": {

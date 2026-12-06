@@ -276,6 +276,22 @@
       "validated_entries": 1
     },
     {
+      "also_in_global": [],
+      "errors": [],
+      "repository": "hayou2002/hana-advisor",
+      "source": "discovered",
+      "status": "published",
+      "validated_entries": 1
+    },
+    {
+      "also_in_global": [],
+      "errors": [],
+      "repository": "hayou2002/hana-casual-hide",
+      "source": "discovered",
+      "status": "published",
+      "validated_entries": 1
+    },
+    {
       "error": "No installable Release ZIP; source inspection only",
       "repository": "hayou2002/hana-toolkit",
       "repository_url": "https://github.com/hayou2002/hana-toolkit",
