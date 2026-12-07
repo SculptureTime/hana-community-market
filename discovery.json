@@ -145,12 +145,14 @@
       "validated_entries": 1
     },
     {
-      "also_in_global": [],
+      "also_in_global": [
+        "app/recipe-studio"
+      ],
       "errors": [],
       "repository": "hayou2002/hana-recipe-studio",
       "source": "configured",
-      "status": "published",
-      "validated_entries": 1
+      "status": "official_only",
+      "validated_entries": 0
     },
     {
       "also_in_global": [
@@ -311,14 +313,9 @@
       "validated_entries": 1
     },
     {
-      "error": "No installable Release ZIP; source inspection only",
+      "error": "No root manifest.json; not a confirmed installable App ZIP",
       "repository": "hayou2002/wf-hana-app",
-      "repository_url": "https://github.com/hayou2002/wf-hana-app",
       "source": "discovered",
-      "source_indicators": [
-        "README.md",
-        "SKILL.md"
-      ],
       "status": "blocked"
     },
     {
