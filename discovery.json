@@ -6,6 +6,8 @@
     "chinlinglain-collab/hanako-api-stability-plugin",
     "dongshuangcheng/cashier-drawer",
     "easonlao/hana-hindsight",
+    "hayou2002/codex-reading-app",
+    "hayou2002/hana-recipe-flow",
     "hayou2002/hana-toolkit",
     "hayou2002/hana-voice-input",
     "hayou2002/wf-hana-app",
@@ -280,6 +282,24 @@
     {
       "also_in_global": [],
       "errors": [],
+      "repository": "hayou2002/ccflash-hana",
+      "source": "discovered",
+      "status": "published",
+      "validated_entries": 1
+    },
+    {
+      "error": "No installable Release ZIP; source inspection only",
+      "repository": "hayou2002/codex-reading-app",
+      "repository_url": "https://github.com/hayou2002/codex-reading-app",
+      "source": "discovered",
+      "source_indicators": [
+        "README.md"
+      ],
+      "status": "blocked"
+    },
+    {
+      "also_in_global": [],
+      "errors": [],
       "repository": "hayou2002/hana-advisor",
       "source": "discovered",
       "status": "published",
@@ -294,6 +314,45 @@
       "validated_entries": 1
     },
     {
+      "also_in_global": [
+        "app/github-cli"
+      ],
+      "errors": [],
+      "repository": "hayou2002/hana-github-cli",
+      "source": "discovered",
+      "status": "official_only",
+      "validated_entries": 0
+    },
+    {
+      "also_in_global": [
+        "skill/hana-optimizer"
+      ],
+      "errors": [],
+      "repository": "hayou2002/hana-optimizer",
+      "source": "discovered",
+      "status": "official_only",
+      "validated_entries": 0
+    },
+    {
+      "error": "No installable Release ZIP; source inspection only",
+      "repository": "hayou2002/hana-recipe-flow",
+      "repository_url": "https://github.com/hayou2002/hana-recipe-flow",
+      "source": "discovered",
+      "source_indicators": [
+        "README.md",
+        "SKILL.md"
+      ],
+      "status": "blocked"
+    },
+    {
+      "also_in_global": [],
+      "errors": [],
+      "repository": "hayou2002/hana-remote-access",
+      "source": "discovered",
+      "status": "published",
+      "validated_entries": 1
+    },
+    {
       "error": "No installable Release ZIP; source inspection only",
       "repository": "hayou2002/hana-toolkit",
       "repository_url": "https://github.com/hayou2002/hana-toolkit",
@@ -303,6 +362,14 @@
         "package.json"
       ],
       "status": "blocked"
+    },
+    {
+      "also_in_global": [],
+      "errors": [],
+      "repository": "hayou2002/hana-voice-reader",
+      "source": "discovered",
+      "status": "published",
+      "validated_entries": 1
     },
     {
       "also_in_global": [],

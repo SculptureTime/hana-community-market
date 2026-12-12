@@ -50,6 +50,39 @@
     {
       "archive": {
         "format": "zip",
+        "sha256": "7fd09aa033a28d2fceef73a05e67b08fc8ada373618fafc0eed5e3c093e68349",
+        "size": 1760039,
+        "url": "https://github.com/hayou2002/ccflash-hana/releases/download/v0.0.1/app-ccflash-manager-0.0.1.zip"
+      },
+      "compatibility": {
+        "minAppVersion": "1.5.118-beta"
+      },
+      "description": "CC-Flash 校准底板：创建标准/PTC/轻量角色，按补充或覆盖方式套用底板，并自动跟随上游更新。",
+      "icon": "data:image/png;base64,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",
+      "id": "ccflash-manager",
+      "kind": "app",
+      "name": "CC-Flash 底板",
+      "permissions": [
+        {
+          "capability": "app/network.fetch"
+        },
+        {
+          "capability": "app/agents.read"
+        },
+        {
+          "capability": "app/agents.manage"
+        },
+        {
+          "capability": "app/process.spawn"
+        }
+      ],
+      "publisher": "hayou2002",
+      "repository": "https://github.com/hayou2002/ccflash-hana",
+      "version": "0.0.1"
+    },
+    {
+      "archive": {
+        "format": "zip",
         "sha256": "e56389f61751e25ce334dab6eaeb1cedd01c5e1b68510f616734393863a8d694",
         "size": 2823760,
         "url": "https://github.com/gkd2323c/completion-guard/releases/download/v0.1.0/app-completion-guard-0.1.0.zip"
@@ -469,6 +502,47 @@
     {
       "archive": {
         "format": "zip",
+        "sha256": "f90e155226882a658780e13c352d53a2060a6ca601303d5345b6542e585005d0",
+        "size": 2688555,
+        "url": "https://github.com/hayou2002/hana-remote-access/releases/download/v0.4.2/app-remote-access-0.4.2.zip"
+      },
+      "compatibility": {
+        "minAppVersion": "0.1050.9"
+      },
+      "description": "把内网穿透工具 cftunnel 做成 Hana 面板：一键安装/更新/卸载 cftunnel 与它的引擎，暴露本机服务到公网，支持 Cloud（Cloudflare）与 Relay（自建 frp）双模式，可随 Hana 启动自动拉起隧道。",
+      "id": "remote-access",
+      "kind": "app",
+      "name": "远程访问",
+      "permissions": [
+        {
+          "capability": "app/tools.expose-to-model"
+        },
+        {
+          "capability": "app/process.spawn"
+        },
+        {
+          "capability": "app/notifications.show"
+        },
+        {
+          "capability": "app/resources.read"
+        },
+        {
+          "capability": "app/resources.write"
+        },
+        {
+          "capability": "app/ui.clipboard-write"
+        },
+        {
+          "capability": "app/ui.open-external"
+        }
+      ],
+      "publisher": "hayou2002",
+      "repository": "https://github.com/hayou2002/hana-remote-access",
+      "version": "0.4.2"
+    },
+    {
+      "archive": {
+        "format": "zip",
         "sha256": "620de91e3e4d1b3f3b6802122797fe3f3389c41f0b34927b369bdfd6ed364a94",
         "size": 3016203,
         "url": "https://github.com/TheEarlyWinter/token-tracker/releases/download/v7.3.2/token-tracker-v7.3.2.zip"
@@ -554,10 +628,55 @@
       "publisher": "hayou2002",
       "repository": "https://github.com/hayou2002/hana-voice-input",
       "version": "0.0.2"
+    },
+    {
+      "archive": {
+        "format": "zip",
+        "sha256": "9d3fac0a7ea3c6bf2d44f98f4c3a0659623353b370188b2a02abc380d943ef97",
+        "size": 1862626,
+        "url": "https://github.com/hayou2002/hana-voice-reader/releases/download/v0.0.3/app-voice-reader-0.0.3.zip"
+      },
+      "compatibility": {
+        "minAppVersion": "1.5.118-beta"
+      },
+      "description": "AI 回复下方的小喇叭与自动朗读。支持豆包内置语音、云端 TTS 自定义方案、音色获取、朗读策略、情绪与缓存预取；完全独立于语音输入。",
+      "icon": "data:image/png;base64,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",
+      "id": "voice-reader",
+      "kind": "app",
+      "name": "语音朗读",
+      "permissions": [
+        {
+          "capability": "app/media.provide"
+        },
+        {
+          "capability": "app/models.read"
+        },
+        {
+          "capability": "app/provider.credentials.read"
+        },
+        {
+          "capability": "app/provider.models.manage"
+        },
+        {
+          "capability": "app/tools.expose-to-model"
+        },
+        {
+          "capability": "app/process.spawn"
+        },
+        {
+          "capability": "app/sessions.read"
+        },
+        {
+          "capability": "app/hooks.observe"
+        }
+      ],
+      "publisher": "hayou2002",
+      "repository": "https://github.com/hayou2002/hana-voice-reader",
+      "version": "0.0.3"
     }
   ],
   "name": "Hana Community Market",
-  "publishedAt": "2026-12-07T11:38:35Z",
+  "publishedAt": "2026-12-12T16:57:23Z",
   "schemaVersion": 2,
   "sourceId": "sculpturetime-community"
 }
